@@ -258,3 +258,9 @@ saveNameBtn.addEventListener("click", () => {
         welcomeMessage.textContent = "Please enter your name.";
     }
 });
+function changeColor(color) {
+    document.documentElement.style.setProperty("--theme-color", color);
+    localStorage.setItem("themeColor", color);
+}
+
+changeColor(localStorage.getItem("themeColor") || "#4a4e69");

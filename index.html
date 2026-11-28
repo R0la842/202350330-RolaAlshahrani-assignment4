@@ -11,36 +11,46 @@
 <body>
     <!-- Header -->
     <header>
-    <div class="header-top">
-        <h1>My Portfolio</h1>
 
-        <nav class="section-nav" aria-label="Portfolio sections">
-            <button type="button" data-section="about">About me</button>
-            <button type="button" data-section="projects">Projects</button>
-            <button type="button" data-section="contact">Contact</button>
-        </nav>
+        <div class="header-top">
+            <h1>My Portfolio</h1>
 
-        <button type="button" id="themeToggle">
-            Dark Mode
-        </button>
-    </div>
+            <nav class="section-nav" aria-label="Portfolio sections">
+                <button type="button" data-section="about">About me</button>
+                <button type="button" data-section="projects">Projects</button>
+                <button type="button" data-section="contact">Contact</button>
+            </nav>
+            <div class="theme-controls">
+                <div class="theme-colors">
+                    <button style="background:#4a4e69" onclick="changeColor('#4a4e69')" aria-label="Purple"></button>
+                    <button style="background:#a17bb8" onclick="changeColor('#a17bb8')" aria-label="Lavender"></button>
+                    <button style="background:#547e98" onclick="changeColor('#547e98')" aria-label="Blue"></button>
+                    <button style="background:#648b79" onclick="changeColor('#648b79')" aria-label="Green"></button>
+                </div>
 
-    <div class="header-content">
-        <div class="greeting-info">
-            <p id="greeting"></p>
-            <p id="visitTimer">Time on Site: 00:00</p>
+                <button type="button" id="themeToggle">
+                    Dark Mode
+                </button>
+            </div>
+
         </div>
 
-        <div class="visitor-name">
-            <input type="text" id="visitorName"
-                   placeholder="Enter your name">
-            <button type="button" id="saveNameBtn">
-                Save Name
-            </button>
-            <p id="welcomeMessage"></p>
+        <div class="header-content">
+            <div class="greeting-info">
+                <p id="greeting"></p>
+                <p id="visitTimer">Time on Site: 00:00</p>
+            </div>
+
+            <div class="visitor-name">
+                <input type="text" id="visitorName" placeholder="Enter your name">
+                <button type="button" id="saveNameBtn">
+                    Save Name
+                </button>
+                <p id="welcomeMessage"></p>
+            </div>
         </div>
-    </div>
-</header>
+
+    </header>
 
 
 

@@ -1,4 +1,13 @@
 /* General Styles */
+/* Global Styles */
+
+:root {
+    --theme-color: #4a4e69;
+    --theme-hover: color-mix(in srgb, var(--theme-color) 80%, black);
+    --theme-light: color-mix(in srgb, var(--theme-color) 10%, white);
+    --theme-dark-accent: color-mix(in srgb, var(--theme-color) 40%, white);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -12,13 +21,26 @@ body {
     color: #222;
 }
 
+h1,
+h2,
+h3 {
+    color: var(--theme-color);
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+}
+
 /* Header */
+
 header {
-    background-color: #4a4e69;
+    background-color: var(--theme-color);
     color: white;
     padding: 25px;
     border-radius: 16px;
     margin-bottom: 20px;
+    transition: background-color 0.3s ease;
 }
 
 .header-top {
@@ -48,23 +70,11 @@ header h1 {
 
 header #visitTimer,
 header #welcomeMessage {
-    color: #e1ddec;
-}
-
-h1 {
-    color: #4a4e69;
-}
-
-h2 {
-    color: #3d405b;
-}
-
-main {
-    max-width: 1100px;
-    margin: auto;
+    color: #eee;
 }
 
 /* Section Switching */
+
 main > .portfolio-section {
     display: none;
 }
@@ -81,9 +91,10 @@ main > #projects.active {
 }
 
 /* Buttons */
+
 button {
     padding: 8px;
-    background-color: #4a4e69;
+    background-color: var(--theme-color);
     color: white;
     border: none;
     border-radius: 5px;
@@ -93,11 +104,17 @@ button {
 }
 
 button:hover {
-    background-color: #8e7dbe;
+    background-color: var(--theme-hover);
     transform: translateY(-3px);
 }
 
+button:focus-visible {
+    outline: 2px solid var(--theme-dark-accent);
+    outline-offset: 3px;
+}
+
 /* Navigation */
+
 .section-nav {
     display: flex;
     justify-content: center;
@@ -125,26 +142,64 @@ button:hover {
     color: white;
 }
 
+/* Theme Controls */
+
+.theme-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.theme-colors {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+}
+
+.theme-colors button {
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.theme-colors button:hover {
+    transform: scale(1.2);
+}
+
 /* Theme Toggle */
+
 #themeToggle {
-    justify-self: end;
     padding: 10px 16px;
     background-color: white;
-    color: #4a4e69;
+    color: var(--theme-color);
     border-radius: 20px;
     font-weight: bold;
     white-space: nowrap;
+    width: fit-content;
+    justify-self: end;
+}
+
+#themeToggle:hover {
+    background-color: var(--theme-light);
 }
 
 /* Visitor Timer */
+
 #visitTimer {
     font-size: 13px;
-    color: #777;
     margin-top: 5px;
     margin-bottom: 10px;
 }
 
 /* Visitor Name */
+
 .visitor-name {
     text-align: right;
 }
@@ -158,8 +213,12 @@ button:hover {
     padding: 8px 14px;
     margin-left: 5px;
     background-color: white;
-    color: #4a4e69;
+    color: var(--theme-color);
     font-weight: bold;
+}
+
+#saveNameBtn:hover {
+    background-color: var(--theme-light);
 }
 
 #welcomeMessage {
@@ -169,146 +228,68 @@ button:hover {
     overflow-wrap: anywhere;
 }
 
-/* Project Section */
-#projects h2 {
-    margin-bottom: 0;
-}
+/* Section Headings */
 
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-}
-
-#projects .project {
-    min-width: 0;
-    background-color: white;
-    border: 1px solid #d9dce3;
-    border-radius: 10px;
-    padding: 20px;
-    transition: transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-#projects .project:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
-}
-
-#projects img {
-    width: 200px;
-    max-width: 100%;
-    height: 120px;
-    object-fit: contain;
-}
-
-/* Project Search */
-.search-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-}
-
-#searchInput {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-}
-
-#searchButton {
-    flex-shrink: 0;
-}
-
-#noResults {
-    color: #777;
-    font-size: 14px;
-}
-
-/* Sorting Dropdown */
-#sortProjects {
-    padding: 8px;
-    background-color: #4a4e69;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    transition: background-color 0.3s ease,
-        transform 0.3s ease;
-}
-
-#sortProjects:hover {
-    background-color: #8e7dbe;
-    transform: translateY(-3px);
-}
-
-#sortProjects option {
-    background-color: white;
-    color: #222;
-}
-
-/* Level Selection */
-.level-selector {
-    margin-bottom: 15px;
-}
-
-.level-selector button {
-    padding: 8px 15px;
-    margin-right: 8px;
-}
-
-#levelMessage {
-    margin-top: 12px;
-    color: #4a4e69;
-    font-size: 14px;
-}
-
-/* Contact Form */
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-input,
-textarea {
-    padding: 8px;
-    border: 1px solid #bbb;
-    border-radius: 5px;
-}
-
-form button[type="submit"]:hover {
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
-}
-
-/* Daily Inspiration */
-.inspiration-card {
-    background-color: white;
-    border: 1px solid #d9dce3;
-    border-radius: 12px;
-    padding: 18px;
-    margin-top: 20px;
-    height: 220px;
-    overflow-y: auto;
-    scrollbar-width: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.inspiration-card::-webkit-scrollbar {
-    display: none;
-}
-
-.inspiration-card h3 {
-    color: #4a4e69;
+.portfolio-section h2 {
+    font-size: 28px;
     margin-top: 0;
+}
+
+.portfolio-section h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: var(--theme-color);
+    border-radius: 5px;
+    margin-top: 8px;
+}
+
+/* About Me Section */
+
+#about {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #d9dce3;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#about h2 {
     margin-bottom: 20px;
 }
 
+#about > p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+#about > p:last-of-type {
+    color: var(--theme-color);
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* Daily Inspiration */
+
+.inspiration-card {
+    background-color: var(--theme-light);
+    border-left: 5px solid var(--theme-color);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    min-height: 220px;
+}
+
+.inspiration-card h3 {
+    color: var(--theme-color);
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
 #quoteText {
-    font-size: 18px;
+    font-size: 17px;
     font-style: italic;
     line-height: 1.8;
     color: #333;
@@ -322,196 +303,45 @@ form button[type="submit"]:hover {
 
 #newQuoteButton {
     margin-top: 15px;
-    padding: 10px 18px;
-}
-
-/* Dark Mode */
-body.dark-mode {
-    background-color: #1e1e2f;
-    color: #f5f5f5;
-}
-
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode #levelMessage {
-    color: #d5caff;
-}
-
-body.dark-mode header h1 {
-    color: white;
-}
-
-body.dark-mode #projects .project,
-body.dark-mode .inspiration-card {
-    background-color: #2d2d44;
-    border-color: #484860;
-}
-
-body.dark-mode #quoteText,
-body.dark-mode #quoteAuthor,
-body.dark-mode #visitTimer,
-body.dark-mode #welcomeMessage,
-body.dark-mode #noResults {
-    color: #e0e0e0;
-}
-
-body.dark-mode input,
-body.dark-mode textarea {
-    background-color: #383850;
-    color: white;
-    border-color: #666;
-}
-
-body.dark-mode input::placeholder,
-body.dark-mode textarea::placeholder {
-    color: #ccc;
-}
-
-body.dark-mode .section-nav button {
-    background: transparent;
-    color: white;
-}
-
-body.dark-mode .section-nav button:hover,
-body.dark-mode .section-nav button.active {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-/* Footer */
-footer {
-    margin-top: 25px;
-}
-/* About Me Section */
-#about {
-    background-color: white;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid #d9dce3;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-}
-
-#about h2 {
-    font-size: 28px;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
-
-#about h2::after {
-    content: "";
-    display: block;
-    width: 55px;
-    height: 4px;
-    background-color: #8e7dbe;
-    border-radius: 5px;
-    margin-top: 8px;
-}
-
-#about > p {
-    font-size: 16px;
-    line-height: 1.9;
-}
-
-#about > p:last-of-type {
-    color: #4a4e69;
-    font-weight: bold;
-    font-style: italic;
-}
-
-/* Daily Inspiration */
-.inspiration-card {
-    background-color: #f5f4fa;
-    border: none;
-    border-left: 5px solid #8e7dbe;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 25px;
-    min-height: 220px;
-    height: auto;
-    overflow: visible;
-    box-shadow: none;
-}
-
-.inspiration-card h3 {
-    font-size: 20px;
-    margin-bottom: 15px;
-}
-
-#quoteText {
-    font-size: 17px;
-    line-height: 1.8;
-}
-
-#newQuoteButton {
     padding: 10px 20px;
     border-radius: 8px;
 }
 
-/* About Me Dark Mode */
-body.dark-mode #about {
-    background-color: #2d2d44;
-    border-color: #484860;
-}
-
-body.dark-mode #about > p:last-of-type {
-    color: #d5caff;
-}
-
-body.dark-mode .inspiration-card {
-    background-color: #383850;
-    border-left-color: #8e7dbe;
-}
-/* Projects Section Polish */
+/* Projects Section */
 
 #projects h2 {
-    font-size: 28px;
     margin-bottom: 10px;
 }
 
-#projects h2::after {
-    content: "";
-    display: block;
-    width: 55px;
-    height: 3px;
-    background-color: #8e7dbe;
-    border-radius: 5px;
-    margin-top: 8px;
-}
-
-/* Level Selection */
-
-.level-selector {
-    background-color: #e9e8f0;
-    padding: 20px;
-    border-radius: 12px;
-    border-left: 4px solid #8e7dbe;
-    margin-bottom: 0;
-}
-
-/* Search and Sorting */
-
-.search-box input,
-#searchButton,
-#sortProjects {
-    height: 40px;
-    border-radius: 8px;
-}
-
-#searchButton,
-#sortProjects {
-    padding: 8px 15px;
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
 }
 
 /* Project Cards */
 
 #projects .project {
-    padding: 25px;
+    min-width: 0;
+    background-color: white;
+    border: 1px solid #d9dce3;
     border-radius: 15px;
+    padding: 25px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+#projects .project:hover {
+    transform: translateY(-5px);
+    border-color: var(--theme-color);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
 }
 
 #projects .project h3 {
-    color: #4a4e69;
+    color: var(--theme-color);
     margin-top: 0;
     font-size: 20px;
 }
@@ -529,17 +359,105 @@ body.dark-mode .inspiration-card {
     border-radius: 10px;
 }
 
-/* Dark Mode */
+/* Level Selection */
 
-body.dark-mode .level-selector {
-    background-color: #2d2d44;
+.level-selector {
+    background-color: var(--theme-light);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid var(--theme-color);
 }
 
-body.dark-mode #projects .project h3 {
-    color: #d5caff;
+.level-selector button {
+    padding: 8px 15px;
+    margin-right: 8px;
 }
 
-/* Contact Section Polish */
+#levelMessage {
+    margin-top: 12px;
+    color: var(--theme-color);
+    font-size: 14px;
+}
+
+/* Project Search */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.search-box input,
+#searchButton,
+#sortProjects {
+    height: 40px;
+    border-radius: 8px;
+}
+
+#searchButton {
+    flex-shrink: 0;
+    padding: 8px 15px;
+}
+
+#noResults {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Sorting Dropdown */
+
+#sortProjects {
+    padding: 8px 15px;
+    background-color: var(--theme-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+#sortProjects:hover {
+    background-color: var(--theme-hover);
+    transform: translateY(-3px);
+}
+
+#sortProjects option {
+    background-color: white;
+    color: #222;
+}
+
+/* Input Fields */
+
+input,
+textarea {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+#visitorName,
+#searchInput {
+    border: 1px solid var(--theme-color);
+}
+
+input:focus,
+textarea:focus,
+select:focus-visible {
+    outline: 2px solid var(--theme-color);
+    border-color: var(--theme-color);
+}
+
+/* Contact Section */
 
 #contact {
     background-color: white;
@@ -548,19 +466,10 @@ body.dark-mode #projects .project h3 {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
-#contact h2 {
-    font-size: 28px;
-    margin-top: 0;
-}
-
-#contact h2::after {
-    content: "";
-    display: block;
-    width: 55px;
-    height: 3px;
-    background-color: #8e7dbe;
-    border-radius: 5px;
-    margin-top: 8px;
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 #contact form {
@@ -579,7 +488,6 @@ body.dark-mode #projects .project h3 {
     padding: 12px;
     border: 1px solid #d9dce3;
     border-radius: 8px;
-    font-family: inherit;
     font-size: 14px;
 }
 
@@ -590,8 +498,8 @@ body.dark-mode #projects .project h3 {
 
 #contact input:focus,
 #contact textarea:focus {
-    outline: 2px solid #8e7dbe;
-    border-color: #8e7dbe;
+    outline: 2px solid var(--theme-color);
+    border-color: var(--theme-color);
 }
 
 #contact button[type="submit"] {
@@ -602,72 +510,109 @@ body.dark-mode #projects .project h3 {
     margin-top: 8px;
 }
 
-/* Contact Dark Mode */
-
-body.dark-mode #contact {
-    background-color: #2d2d44;
+form button[type="submit"]:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }
 
+/* Footer */
+
+footer {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #d9dce3;
+    color: var(--theme-color);
+    font-size: 14px;
+}
+
+/* Dark Mode */
+
+body.dark-mode {
+    background-color: #1e1e2f;
+    color: #f5f5f5;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode #levelMessage,
+body.dark-mode #about > p:last-of-type,
+body.dark-mode #projects .project h3 {
+    color: var(--theme-dark-accent);
+}
+
+body.dark-mode header h1 {
+    color: white;
+}
+
+body.dark-mode #about,
+body.dark-mode #contact,
+body.dark-mode #projects .project {
+    background-color: #2d2d44;
+    border-color: #484860;
+}
+
+body.dark-mode .inspiration-card,
+body.dark-mode .level-selector {
+    background-color: color-mix(
+        in srgb, var(--theme-color) 25%, #2d2d44
+    );
+    border-left-color: var(--theme-dark-accent);
+}
+
+body.dark-mode .portfolio-section h2::after {
+    background-color: var(--theme-dark-accent);
+}
+
+body.dark-mode #quoteText,
+body.dark-mode #quoteAuthor,
+body.dark-mode #visitTimer,
+body.dark-mode #welcomeMessage,
+body.dark-mode #noResults {
+    color: #e0e0e0;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
 body.dark-mode #contact input,
 body.dark-mode #contact textarea {
     background-color: #383850;
-    border-color: #666;
     color: white;
+    border-color: #666;
 }
-/* Footer Polish */
 
-footer {
-max-width: 1100px;
-margin: 30px auto 0;
-padding: 20px;
-text-align: center;
-border-top: 1px solid #d9dce3;
-color: #4a4e69;
-font-size: 14px;
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #ccc;
+}
+
+body.dark-mode #visitorName,
+body.dark-mode #searchInput {
+    border-color: var(--theme-dark-accent);
+}
+
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode #contact input:focus,
+body.dark-mode #contact textarea:focus {
+    outline-color: var(--theme-dark-accent);
+    border-color: var(--theme-dark-accent);
+}
+
+body.dark-mode #projects .project:hover {
+    border-color: var(--theme-dark-accent);
 }
 
 body.dark-mode footer {
-border-color: #484860;
-color: #d5caff;
+    border-color: #484860;
+    color: var(--theme-dark-accent);
 }
-#visitorName,
-#searchInput,
-body.dark-mode #visitorName,
-body.dark-mode #searchInput {
-border: 1px solid #8e7dbe;
-}
-
-#visitorName:focus,
-#searchInput:focus {
-outline: 2px solid #8e7dbe;
-border-color: #8e7dbe;
-}
-/* Contact Responsive Design */
-
-@media (max-width: 768px) {
-    #contact {
-        padding: 20px;
-    }
-}
-/* About Me Responsive Design */
-@media (max-width: 768px) {
-    #about {
-        padding: 20px;
-    }
-
-    .inspiration-card {
-        padding: 18px;
-    }
-
-    #about h2 {
-        font-size: 24px;
-    }
-
-    #quoteText {
-        font-size: 16px;
-    }
+#welcomeMessage {
+    text-align: left;
 }
 /* Responsive Design */
+
 @media (max-width: 900px) {
     .header-top {
         grid-template-columns: 1fr;
@@ -675,8 +620,8 @@ border-color: #8e7dbe;
         text-align: center;
     }
 
-    #themeToggle {
-        justify-self: center;
+    .theme-controls {
+        justify-content: center;
     }
 
     .header-content {
@@ -687,9 +632,32 @@ border-color: #8e7dbe;
     .visitor-name {
         text-align: center;
     }
+    #themeToggle {
+        justify-self: center;
+    }
+    #welcomeMessage{
+        text-align: center;
+    }
 }
 
 @media (max-width: 768px) {
+    #about,
+    #contact {
+        padding: 20px;
+    }
+
+    .inspiration-card {
+        padding: 18px;
+    }
+
+    .portfolio-section h2 {
+        font-size: 24px;
+    }
+
+    #quoteText {
+        font-size: 16px;
+    }
+
     .project-grid {
         grid-template-columns: 1fr;
     }
@@ -708,7 +676,7 @@ border-color: #8e7dbe;
         font-size: 28px;
     }
 
-    h2 {
+    .portfolio-section h2 {
         font-size: 22px;
     }
 
