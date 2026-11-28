@@ -4,35 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A personal portfolio showcasing my background, academic projects, and skills as a Computer Science student.">
     <title>My Portfolio</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
     <!-- Header -->
     <header>
-
         <div class="header-top">
             <h1>My Portfolio</h1>
 
             <nav class="section-nav" aria-label="Portfolio sections">
-                <button type="button" data-section="about">About me</button>
+                <button type="button" data-section="about">About Me</button>
                 <button type="button" data-section="projects">Projects</button>
                 <button type="button" data-section="contact">Contact</button>
             </nav>
+
             <div class="theme-controls">
-                <div class="theme-colors">
-                    <button style="background:#4a4e69" onclick="changeColor('#4a4e69')" aria-label="Purple"></button>
-                    <button style="background:#a17bb8" onclick="changeColor('#a17bb8')" aria-label="Lavender"></button>
-                    <button style="background:#547e98" onclick="changeColor('#547e98')" aria-label="Blue"></button>
-                    <button style="background:#648b79" onclick="changeColor('#648b79')" aria-label="Green"></button>
+                <div class="theme-colors" role="group" aria-label="Theme colors">
+                    <button type="button" data-color="#4a4e69" aria-label="Purple"></button>
+                    <button type="button" data-color="#a17bb8" aria-label="Lavender"></button>
+                    <button type="button" data-color="#547e98" aria-label="Blue"></button>
+                    <button type="button" data-color="#648b79" aria-label="Green"></button>
                 </div>
 
-                <button type="button" id="themeToggle">
-                    Dark Mode
-                </button>
+                <button type="button" id="themeToggle">Dark Mode</button>
             </div>
-
         </div>
 
         <div class="header-content">
@@ -42,28 +41,21 @@
             </div>
 
             <div class="visitor-name">
-                <input type="text" id="visitorName" placeholder="Enter your name">
-                <button type="button" id="saveNameBtn">
-                    Save Name
-                </button>
-                <p id="welcomeMessage"></p>
+                <input type="text" id="visitorName" placeholder="Enter your name" aria-label="Visitor name">
+                <button type="button" id="saveNameBtn">Save Name</button>
+                <p id="welcomeMessage" role="status"></p>
             </div>
         </div>
-
     </header>
-
-
-
 
     <!-- Main Content -->
     <main>
-
         <!-- About Me Section -->
-        <section id="about" class="portfolio-section">
+        <section id="about" class="portfolio-section active">
             <h2>About Me</h2>
 
             <p>
-                Hi everyone! I’m Rola Alshahrani, a Computer
+                Hi everyone! I'm Rola Alshahrani, a Computer
                 Science student passionate about technology
                 and creative problem-solving.
                 I enjoy learning new skills and turning my
@@ -76,16 +68,14 @@
                 Learning, creating, and growing through technology.
             </p>
 
-            <!-- Daily Inspiration API -->
+            <!-- Daily Inspiration -->
             <div class="inspiration-card">
                 <h3>Daily Inspiration 💡</h3>
 
-                <p id="quoteText">Loading inspiration...</p>
+                <p id="quoteText" aria-live="polite">Loading inspiration...</p>
                 <p id="quoteAuthor"></p>
 
-                <button type="button" id="newQuoteButton">
-                    New Quote
-                </button>
+                <button type="button" id="newQuoteButton">New Quote</button>
             </div>
         </section>
 
@@ -97,15 +87,10 @@
             <div class="level-selector">
                 <p>Choose your level:</p>
 
-                <button type="button" id="beginnerBtn">
-                    Beginner
-                </button>
+                <button type="button" id="beginnerBtn">Beginner</button>
+                <button type="button" id="advancedBtn">Advanced</button>
 
-                <button type="button" id="advancedBtn">
-                    Advanced
-                </button>
-
-                <p id="levelMessage">
+                <p id="levelMessage" role="status">
                     Choose a level to see a personalized message!
                 </p>
             </div>
@@ -114,30 +99,21 @@
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Search projects..." aria-label="Search projects">
 
-                <button type="button" id="searchButton">
-                    Search
-                </button>
+                <button type="button" id="searchButton">Search</button>
 
                 <select id="sortProjects" aria-label="Sort projects">
-                    <option value="default">
-                        Default Order
-                    </option>
-                    <option value="az">
-                        Name: A to Z
-                    </option>
-                    <option value="za">
-                        Name: Z to A
-                    </option>
+                    <option value="default">Default Order</option>
+                    <option value="az">Name: A to Z</option>
+                    <option value="za">Name: Z to A</option>
                 </select>
             </div>
 
-            <p id="noResults" hidden>
+            <p id="noResults" role="status" hidden>
                 No projects found. Try another search.
             </p>
 
             <!-- Project Cards -->
             <div class="project-grid">
-
                 <div class="project">
                     <h3>Daleel KFUPM</h3>
 
@@ -148,7 +124,11 @@
                         past exams, and student experiences.
                     </p>
 
-                    <img src="assets/Daleel.jpg" alt="Daleel KFUPM project" loading="lazy" decoding="async" width="200"
+                    <img src="assets/Daleel.jpg"
+                        alt="Daleel KFUPM project"
+                        loading="lazy"
+                        decoding="async"
+                        width="200"
                         height="120">
                 </div>
 
@@ -163,10 +143,13 @@
                         storage usage, and searching file contents.
                     </p>
 
-                    <img src="assets/FileSystem.jpg" alt="File System Simulation project" loading="lazy"
-                        decoding="async" width="200" height="120">
+                    <img src="assets/FileSystem.jpg"
+                        alt="File System Simulation project"
+                        loading="lazy"
+                        decoding="async"
+                        width="200"
+                        height="120">
                 </div>
-
             </div>
         </section>
 
@@ -179,9 +162,8 @@
                 Fill out the form below.
             </p>
 
-            <!-- Contact Form Validation -->
+            <!-- Contact Form -->
             <form id="contactForm" novalidate>
-
                 <label for="name">Name:</label>
                 <input type="text" id="name" name="name" required>
 
@@ -193,20 +175,15 @@
 
                 <button type="submit">Send</button>
 
-                <p id="formFeedback" role="status" aria-live="polite"></p>
+                <p id="formFeedback" role="status"></p>
             </form>
         </section>
-
     </main>
 
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 My Portfolio</p>
     </footer>
-
-    <!-- Load JavaScript for Portfolio Interactivity -->
-    <script src="js/script.js" defer></script>
-
 </body>
 
 </html>

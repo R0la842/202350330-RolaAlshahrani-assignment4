@@ -1,3 +1,21 @@
+// Local Storage Helpers
+function getStoredValue(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (error) {
+        console.warn("Unable to read local storage:", error);
+        return null;
+    }
+}
+
+function setStoredValue(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        console.warn("Unable to update local storage:", error);
+    }
+}
+
 // Interactive Greeting
 const hour = new Date().getHours();
 const greeting = document.getElementById("greeting");
@@ -10,18 +28,24 @@ if (hour < 12) {
     greeting.textContent = "Good evening";
 }
 
-
 // Section Navigation
 const sectionButtons = document.querySelectorAll(".section-nav button");
 const portfolioSections = document.querySelectorAll(".portfolio-section");
 
 function showSection(sectionId) {
-    portfolioSections.forEach(section => {
+    portfolioSections.forEach((section) => {
         section.classList.toggle("active", section.id === sectionId);
+    });
+
+    sectionButtons.forEach((button) => {
+        const isActive = button.dataset.section === sectionId;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
     });
 }
 
-sectionButtons.forEach(button => {
+sectionButtons.forEach((button) => {
     button.addEventListener("click", () => {
         showSection(button.dataset.section);
     });
@@ -29,164 +53,184 @@ sectionButtons.forEach(button => {
 
 showSection("about");
 
-
-// Project Search
+// Project Search and Sorting
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
-const projects = document.querySelectorAll(".project");
+const sortProjects = document.getElementById("sortProjects");
+const projectContainer = document.querySelector(".project-grid");
 const noResults = document.getElementById("noResults");
 
-function searchProjects() {
-    const searchTerm = searchInput.value.toLowerCase().trim();
-    let found = 0;
+const originalProjects = Array.from(
+    projectContainer.querySelectorAll(".project")
+);
 
-    projects.forEach(project => {
-        const projectName = project.querySelector("h3").textContent.toLowerCase();
+const projectNames = new Map(
+    originalProjects.map((project) => [
+        project,
+        project.querySelector("h3").textContent.trim()
+    ])
+);
+
+function searchProjects() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    let found = false;
+
+    originalProjects.forEach((project) => {
+        const projectName = projectNames.get(project).toLowerCase();
         const matches = projectName.includes(searchTerm);
 
-        project.style.display = matches ? "" : "none";
+        project.hidden = !matches;
 
         if (matches) {
-            found++;
+            found = true;
         }
     });
 
-    noResults.hidden = found !== 0;
+    noResults.hidden = found;
 }
 
 searchButton.addEventListener("click", searchProjects);
 
-searchInput.addEventListener("keyup", event => {
+searchInput.addEventListener("keyup", (event) => {
     if (event.key === "Enter") {
         searchProjects();
     }
 });
 
-
-// Project Sorting
-const sortProjects = document.getElementById("sortProjects");
-const projectContainer = document.querySelector(".project-grid");
-const originalProjects = Array.from(projectContainer.children);
-
 sortProjects.addEventListener("change", () => {
     const sortedProjects = [...originalProjects];
+    const sortOrder = sortProjects.value;
 
-    if (sortProjects.value === "az") {
-        sortedProjects.sort((a, b) =>
-            a.querySelector("h3").textContent.localeCompare(
-                b.querySelector("h3").textContent
-            )
-        );
-    } else if (sortProjects.value === "za") {
-        sortedProjects.sort((a, b) =>
-            b.querySelector("h3").textContent.localeCompare(
-                a.querySelector("h3").textContent
-            )
-        );
+    if (sortOrder === "az" || sortOrder === "za") {
+        const direction = sortOrder === "az" ? 1 : -1;
+
+        sortedProjects.sort((first, second) => {
+            return direction * projectNames.get(first).localeCompare(
+                projectNames.get(second)
+            );
+        });
     }
 
-    sortedProjects.forEach(project => {
-        projectContainer.appendChild(project);
-    });
-});
+    const fragment = document.createDocumentFragment();
 
+    sortedProjects.forEach((project) => {
+        fragment.appendChild(project);
+    });
+
+    projectContainer.appendChild(fragment);
+});
 
 // Contact Form Validation
 const contactForm = document.getElementById("contactForm");
 const formFeedback = document.getElementById("formFeedback");
 
-contactForm.addEventListener("submit", event => {
+function showFormFeedback(message, isSuccess) {
+    formFeedback.textContent = message;
+    formFeedback.classList.toggle("success", isSuccess);
+    formFeedback.classList.toggle("error", !isSuccess);
+}
+
+contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
+    const name = contactForm.elements.namedItem("name").value.trim();
+    const email = contactForm.elements.namedItem("email").value.trim();
+    const message = contactForm.elements.namedItem("message").value.trim();
 
-    const missingFields = [];
+    const fields = {
+        Name: name,
+        Email: email,
+        Message: message
+    };
 
-    if (!name) {
-        missingFields.push("Name");
-    }
-
-    if (!email) {
-        missingFields.push("Email");
-    }
-
-    if (!message) {
-        missingFields.push("Message");
-    }
+    const missingFields = Object.keys(fields).filter(
+        (field) => !fields[field]
+    );
 
     if (missingFields.length > 0) {
-        formFeedback.textContent =
-            "Please fill in the following required fields: " +
-            missingFields.join(", ") + ".";
-
-        formFeedback.style.color = "red";
+        showFormFeedback(
+            `Please fill in the following required fields: ${missingFields.join(", ")}.`,
+            false
+        );
         return;
     }
 
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-        formFeedback.textContent = "Please enter a valid email address.";
-        formFeedback.style.color = "red";
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        showFormFeedback("Please enter a valid email address.", false);
         return;
     }
 
-    formFeedback.textContent =
-        `Thank you for your message, ${name}! We will get back to you at ${email}.`;
+    showFormFeedback(
+        `Thank you, ${name}! Your form has been validated successfully.`,
+        true
+    );
 
-    formFeedback.style.color = "green";
     contactForm.reset();
 });
-
 
 // External Quotes API
 const quoteText = document.getElementById("quoteText");
 const quoteAuthor = document.getElementById("quoteAuthor");
 const newQuoteButton = document.getElementById("newQuoteButton");
 
+const quoteApiUrl =
+    "https://api.quotable.kurokeita.dev/api/quotes/random";
+
 async function fetchQuote() {
-    quoteText.textContent = '"Loading quote..."';
+    quoteText.textContent = "Loading quote...";
     quoteAuthor.textContent = "";
+    newQuoteButton.disabled = true;
 
     try {
-        const response = await fetch(
-            "https://api.quotable.kurokeita.dev/api/quotes/random"
-        );
+        const response = await fetch(quoteApiUrl);
 
         if (!response.ok) {
             throw new Error("Failed to fetch quote");
         }
 
         const data = await response.json();
+        const content = data.quote?.content;
+        const author = data.quote?.author?.name;
 
-        quoteText.textContent = `"${data.quote.content}"`;
-        quoteAuthor.textContent = `- ${data.quote.author.name}`;
+        if (typeof content !== "string" || typeof author !== "string") {
+            throw new Error("Invalid quote response");
+        }
 
+        quoteText.textContent = `"${content}"`;
+        quoteAuthor.textContent = `- ${author}`;
     } catch (error) {
         quoteText.textContent = "Unable to load a quote. Please try again.";
-        quoteAuthor.textContent = "";
         console.error("Quote API error:", error);
+    } finally {
+        newQuoteButton.disabled = false;
     }
 }
 
 newQuoteButton.addEventListener("click", fetchQuote);
 fetchQuote();
 
-
 // Visitor Timer
 const visitTimer = document.getElementById("visitTimer");
-let secondsOnSite = 0;
+const visitStartTime = Date.now();
 
-setInterval(() => {
-    secondsOnSite++;
+function updateVisitTimer() {
+    const secondsOnSite = Math.floor(
+        (Date.now() - visitStartTime) / 1000
+    );
 
     const minutes = Math.floor(secondsOnSite / 60);
     const seconds = secondsOnSite % 60;
 
-    visitTimer.textContent =
-        `Time on Site: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}, 1000);
+    const formattedMinutes = String(minutes).padStart(2, "0");
+    const formattedSeconds = String(seconds).padStart(2, "0");
 
+    visitTimer.textContent =
+        `Time on Site: ${formattedMinutes}:${formattedSeconds}`;
+}
+
+setInterval(updateVisitTimer, 1000);
 
 // Personalized Level Messages
 const levelMessage = document.getElementById("levelMessage");
@@ -203,64 +247,88 @@ advancedBtn.addEventListener("click", () => {
         "Welcome, Advanced Developer! Explore my projects and discover more complex ideas!";
 });
 
-
-// Dark / Light Mode
+// Light and Dark Mode
 const themeToggle = document.getElementById("themeToggle");
 
-function updateThemeButton() {
-    const isDark = document.body.classList.contains("dark-mode");
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-mode", isDark);
 
     themeToggle.textContent = isDark
         ? "Light Mode"
         : "Dark Mode";
 }
 
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = getStoredValue("theme");
 
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-}
+applyTheme(savedTheme === "dark");
 
-if (themeToggle) {
-    updateThemeButton();
+themeToggle.addEventListener("click", () => {
+    const isDark = !document.body.classList.contains("dark-mode");
 
-    themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
-
-        const isDark = document.body.classList.contains("dark-mode");
-
-        localStorage.setItem("theme", isDark ? "dark" : "light");
-
-        updateThemeButton();
-    });
-}
-
+    applyTheme(isDark);
+    setStoredValue("theme", isDark ? "dark" : "light");
+});
 
 // Visitor Name Storage
 const visitorName = document.getElementById("visitorName");
 const saveNameBtn = document.getElementById("saveNameBtn");
 const welcomeMessage = document.getElementById("welcomeMessage");
 
-const savedName = localStorage.getItem("visitorName");
+const savedName = getStoredValue("visitorName");
 
 if (savedName) {
     visitorName.value = savedName;
     welcomeMessage.textContent = `Welcome back, ${savedName}!`;
 }
 
-saveNameBtn.addEventListener("click", () => {
+function saveVisitorName() {
     const name = visitorName.value.trim();
 
-    if (name) {
-        localStorage.setItem("visitorName", name);
-        welcomeMessage.textContent = `Welcome, ${name}!`;
-    } else {
+    if (!name) {
         welcomeMessage.textContent = "Please enter your name.";
+        return;
     }
-});
-function changeColor(color) {
-    document.documentElement.style.setProperty("--theme-color", color);
-    localStorage.setItem("themeColor", color);
+
+    setStoredValue("visitorName", name);
+    welcomeMessage.textContent = `Welcome, ${name}!`;
 }
 
-changeColor(localStorage.getItem("themeColor") || "#4a4e69");
+saveNameBtn.addEventListener("click", saveVisitorName);
+
+// Theme Color Customization
+const colorButtons = document.querySelectorAll(".theme-colors button");
+
+const availableColors = Array.from(
+    colorButtons,
+    (button) => button.dataset.color
+);
+
+const defaultColor = "#4a4e69";
+
+function changeColor(color) {
+    const selectedColor = availableColors.includes(color)
+        ? color
+        : defaultColor;
+
+    document.documentElement.style.setProperty(
+        "--theme-color",
+        selectedColor
+    );
+
+    colorButtons.forEach((button) => {
+        button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.color === selectedColor)
+        );
+    });
+
+    setStoredValue("themeColor", selectedColor);
+}
+
+colorButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        changeColor(button.dataset.color);
+    });
+});
+
+changeColor(getStoredValue("themeColor") || defaultColor);
