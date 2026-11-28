@@ -630,6 +630,18 @@ body.dark-mode footer {
 border-color: #484860;
 color: #d5caff;
 }
+#visitorName,
+#searchInput,
+body.dark-mode #visitorName,
+body.dark-mode #searchInput {
+border: 1px solid #8e7dbe;
+}
+
+#visitorName:focus,
+#searchInput:focus {
+outline: 2px solid #8e7dbe;
+border-color: #8e7dbe;
+}
 /* Contact Responsive Design */
 
 @media (max-width: 768px) {
