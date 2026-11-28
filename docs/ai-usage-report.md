@@ -1,66 +1,94 @@
-# AI Usage Report – Assignment 3
+# AI Usage Report – Assignment 4
 
 ## 1. Tools Used & Use Cases
 
 **Tool Used:** ChatGPT (OpenAI)
 
-I used ChatGPT to support the development of my personal portfolio website.
+I used ChatGPT to support the improvement, optimization,
+deployment, documentation, and presentation of my
+personal portfolio website.
 
 ### Use Cases
-- **Code Development:** Assisted with JavaScript project searching, sorting, visitor timer, and personalized messages.
-- **Debugging:** Helped identify and resolve JavaScript errors and image-loading issues.
-- **State Management:** Assisted with dark/light mode and visitor name storage using localStorage.
-- **API Integration:** Provided guidance for fetching inspirational quotes and handling API errors.
-- **UI/UX:** Suggested improvements to buttons, project cards, and responsive styling.
-- **Performance:** Helped organize code and guided Lighthouse testing.
+- **UI/UX Improvements:** Suggested improvements to make
+  the portfolio more professional and user-friendly.
+- **Deployment:** Provided guidance on publishing the
+  website using GitHub Pages.
+- **Innovation:** Suggested creative features and assisted
+  with implementing customizable color themes.
+- **State Management:** Provided guidance on saving and
+  restoring color preferences using localStorage.
+- **Code Review:** Reviewed HTML, CSS, and JavaScript
+  to improve code quality and maintainability.
+- **Performance Optimization:** Suggested improvements
+  to image loading and code efficiency.
+- **Compatibility Testing:** Provided guidance on testing
+  the website across different devices and browsers.
+- **Presentation Support:** Assisted with slide content,
+  technical diagrams, visual aids, and presentation review.
+- **Documentation:** Assisted with updating the AI usage
+  report for Assignment 4.
 
 ## 2. Benefits & Challenges
 
 ### Benefits
-ChatGPT helped me understand implementation steps, debug errors, and improve my code organization. It also provided explanations and alternative solutions when I encountered problems.
+ChatGPT helped me improve the professional quality of
+my portfolio, explore innovative features, and understand
+different approaches to code optimization.
+
+It also helped me organize my presentation according
+to the assignment requirements and communicate technical
+concepts through diagrams and visual aids.
 
 ### Challenges
 Some suggestions required modifications to match my existing project structure. I encountered issues with JavaScript elements, image paths, and CSS layouts. I needed to review the suggestions and test different solutions before choosing the correct implementation.
 
 ## 3. Learning Outcomes
 
-Using ChatGPT helped me improve my understanding of:
+Using ChatGPT during this assignment helped me improve
+my understanding of:
 
-- JavaScript DOM manipulation and event listeners.
-- Project filtering and sorting.
-- Fetch API and error handling.
-- localStorage and state management.
-- Form validation.
-- Responsive CSS.
-- Debugging with browser Developer Tools.
-- Performance testing using Google Lighthouse.
+- Website deployment using GitHub Pages.
+- CSS variables and customizable color themes.
+- Persistent user preferences using localStorage.
+- Integration of light and dark modes.
+- Code refactoring and maintainability.
+- Website performance optimization.
+- Responsive design and compatibility testing.
+- Technical presentation and architecture diagrams.
+- Responsible use of AI in web development.
 
-I also learned the importance of reviewing and testing AI-generated suggestions before using them.
+I also learned how to evaluate AI suggestions and
+adapt them to my project requirements instead of
+accepting them without review.
 
 ## 4. Responsible Use & Modifications
-
-I reviewed the AI-generated suggestions and modified them to match my portfolio's structure and requirements.
-
-I tested project searching and sorting, contact form validation, personalized messages, and localStorage functionality.
-
-I also corrected image paths and verified that the project images displayed correctly.
-
-Finally, I tested my website using Google Lighthouse.
+I reviewed and modified AI-generated suggestions to match
+my project requirements. I tested the website after
+implementing changes to ensure all features worked correctly.
+I also adapted AI-generated presentation content and used
+actual website screenshots to accurately represent my work.09:39 PM
 
 ## 5. AI Usage Log
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
 |---|---|---|---|---|---|
-| C01 | ChatGPT (GPT-6) | 2026-11-21 | API selection and integration | `index.html`, `js/script.js` | Compared external APIs and selected a Quotes API. Added the Daily Inspiration section and tested the API response. |
-| C02 | ChatGPT (GPT-6) | 2026-11-21 | API debugging | `js/script.js` | Investigated the `[object Object]` and `undefined` errors. Reviewed the JSON structure and corrected how the quote and author were accessed. |
-| C03 | ChatGPT (GPT-6) | 2026-11-21 | Project filtering and sorting | `index.html`, `js/script.js` | Reviewed suggestions for project search and sorting. Tested search results, sorting options, and the no-results message. |
-| C04 | ChatGPT (GPT-6) | 2026-11-21 | Website visit timer | `index.html`, `css/styles.css`, `js/script.js` | Added a timer using `setInterval()` and formatted the elapsed time. Verified that the timer updated while browsing. |
-| C05 | ChatGPT (GPT-6) | 2026-11-21 | Conditional messages | `index.html`, `css/styles.css`, `js/script.js` | Added a coding-level selector with different messages for Beginner, Intermediate, and Advanced visitors. Tested each selection. |
-| C06 | ChatGPT (GPT-6) | 2026-11-21 | Dark Mode implementation | `index.html`, `css/styles.css`, `js/script.js` | Used AI hints to implement and debug a Light/Dark Mode toggle. Confirmed that the button changed the theme. |
-| C07 | ChatGPT (GPT-6) | 2026-11-21 | State management | `index.html`, `js/script.js`, `css/styles.css` | Used guidance on `localStorage` to remember theme preferences and visitor names. Reviewed how to restore saved values after refreshing. |
-| C08 | ChatGPT (GPT-6) | 2026-11-21 | GitHub troubleshooting | Git repository | Diagnosed a GitHub synchronization error and reviewed committing versus pushing. Resolved the connection issue. |
-| C09 | ChatGPT (GPT-6) | 2026-11-21 | Performance testing | `index.html`, `assets/` | Reviewed image optimization and lazy loading. Used browser performance metrics and received guidance on Lighthouse testing. |
-| C10 | ChatGPT (GPT-6) | 2026-11-21 | AI usage documentation | `docs/ai-usage-report.md` | Organized AI-assisted tasks into a Markdown usage log and reviewed the entries for accuracy. |
+| C01 | ChatGPT | 2026-11-28 | UI/UX improvements | `index.html`, `css/styles.css` | Reviewed design suggestions and adapted them to improve the appearance and usability of the portfolio. |
+| C02 | ChatGPT | 2026-11-28 | Website deployment | GitHub repository | Followed deployment guidance and verified that the portfolio was accessible through GitHub Pages. |
+| C03 | ChatGPT | 2026-11-28 | Innovation brainstorming | N/A | Reviewed suggested innovative features and selected customizable color themes. |
+| C04 | ChatGPT | 2026-11-28 | Customizable color themes | `index.html`, `css/styles.css`, `js/script.js` | Implemented four selectable website colors and tested each option. |
+| C05 | ChatGPT | 2026-11-28 | Persistent color preferences | `js/script.js` | Added localStorage functionality to save and restore selected colors and tested preference persistence. |
+| C06 | ChatGPT | 2026-11-28 | Theme integration | `css/styles.css`, `js/script.js` | Integrated customizable colors with light and dark modes and tested theme switching. |
+| C07 | ChatGPT | 2026-11-28 | HTML code review | `index.html` | Reviewed the HTML structure and removed unnecessary inline styling and event handlers. |
+| C08 | ChatGPT | 2026-11-28 | CSS code review | `css/styles.css` | Improved formatting, styling consistency, responsiveness, and CSS variable usage. |
+| C09 | ChatGPT | 2026-11-28 | JavaScript code review and refactoring | `js/script.js` | Reviewed and adapted AI-assisted improvements to code organization, event handling, and error handling. Tested existing website features after refactoring. |
+| C10 | ChatGPT | 2026-11-28 | Performance optimization | `index.html`, `css/styles.css`, `js/script.js` | Reviewed image-loading improvements, deferred JavaScript execution, and code cleanup. Verified that website features continued to work. |
+| C11 | ChatGPT | 2026-11-28 | Compatibility testing | Website | Received guidance on testing across devices and browsers. Checked the responsive layout on different screen sizes. |
+| C12 | ChatGPT | 2026-11-28 | Presentation planning | Canva presentation | Organized the slides according to the assignment requirements and adapted the suggested content. |
+| C13 | ChatGPT | 2026-11-28 | Technical architecture diagram | Canva presentation | Created a diagram representing HTML, CSS, JavaScript, localStorage, the external API, and GitHub Pages. |
+| C14 | ChatGPT | 2026-11-28 | Presentation evaluation | Canva presentation | Reviewed the slides against the grading rubric and applied suggested improvements. |
+| C15 | ChatGPT | 2026-11-28 | AI usage documentation | `docs/ai-usage-report.md` | Updated the AI usage report to reflect Assignment 4 activities. |
+| A01 | ChatGPT | 2026-11-28 | Presentation visual aids | Canva presentation | Received AI-generated icons and visual layout suggestions and reviewed their suitability for the presentation. |
+
 
 
 ## 6. AI Usage Declaration
@@ -69,6 +97,6 @@ Finally, I tested my website using Google Lighthouse.
 
 **Student ID:** 202350330
 
-**Date:** 21/11/2026
+**Date:** 28/11/2026
 
 I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.
