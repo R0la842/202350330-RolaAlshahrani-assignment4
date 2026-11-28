@@ -86,6 +86,22 @@ In Assignment 4, the portfolio was enhanced with customizable color themes, pers
 
 No additional packages or dependencies are required because the website uses HTML, CSS, and JavaScript.
 
+### User Guide
+
+Follow these steps to explore and use the portfolio website:
+
+1. **Navigation:** Switch between About Me, Projects, and Contact using the navigation buttons.
+2. **Inspirational Quotes:** Click the quote button to display a new inspirational quote.
+3. **Project Search:** Enter a project name to find matching projects.
+4. **Project Sorting:** Sort projects alphabetically using the sorting option.
+5. **Coding Level:** Select Beginner or Advanced to receive a personalized message.
+6. **Theme Customization:** Choose from four available colors and switch between light and dark modes.
+7. **Personalization:** Enter your name and click Save Name to receive a personalized welcome message.
+8. **Visit Timer:** View the time spent on the website.
+9. **Contact Form:** Enter your name, email, and message to test form validation. Actual message delivery is not currently supported.
+
+Your name, selected color, and theme preferences are automatically saved in your browser.
+
 ### Live Deployment
 
 The portfolio is publicly available through GitHub Pages.
