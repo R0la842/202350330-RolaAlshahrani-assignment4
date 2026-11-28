@@ -90,7 +90,7 @@ No additional packages or dependencies are required because the website uses HTM
 
 The portfolio is publicly available through GitHub Pages.
 
-[View Live Website](YOUR_GITHUB_PAGES_URL)
+[View Live Website](https://r0la842.github.io/202350330-RolaAlshahrani-assignment4/)
 
 ## 7. Testing and Error Handling
 
